@@ -12,6 +12,21 @@ bash gradlew bootRun --args='--spring.profiles.active=local'
 
 브라우저에서 [도서 관리 화면](http://localhost:8080/v1/index.html)을 열거나 API로 바로 요청할 수 있습니다.
 
+## API로 대출·반납 따라 하기
+
+로컬 서버를 켠 상태에서 아래 요청을 순서대로 실행합니다.
+
+```sh
+curl -fsS http://localhost:8080/user -H 'Content-Type: application/json' \
+  -d '{"name":"독자","age":20}'
+curl -fsS http://localhost:8080/book -H 'Content-Type: application/json' \
+  -d '{"name":"샘플 도서"}'
+curl -fsS http://localhost:8080/book/loan -H 'Content-Type: application/json' \
+  -d '{"userName":"독자","bookName":"샘플 도서"}'
+curl -fsS -X PUT http://localhost:8080/book/return -H 'Content-Type: application/json' \
+  -d '{"userName":"독자","bookName":"샘플 도서"}'
+```
+
 ## 주요 API
 
 | 메서드 | 경로 | 기능 |
